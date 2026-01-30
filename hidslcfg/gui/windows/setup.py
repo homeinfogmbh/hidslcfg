@@ -65,6 +65,8 @@ class ModelOptions:
 
     def __init__(self, build: Callable[[str], GObjectT]):
         """Create model options from the given builder."""
+        self.stick: Gtk.RadioButton = build("stick")
+        self.stick.connect("toggled", self.on_select)
         self.standard24: Gtk.RadioButton = build("standard24")
         self.standard24.connect("toggled", self.on_select)
         self.standard32: Gtk.RadioButton = build("standard32")
@@ -73,14 +75,10 @@ class ModelOptions:
         self.neptun.connect("toggled", self.on_select)
         self.phoenix: Gtk.RadioButton = build("phoenix")
         self.phoenix.connect("toggled", self.on_select)
-        self.concealed24: Gtk.RadioButton = build("concealed24")
-        self.concealed24.connect("toggled", self.on_select)
-        self.concealed32: Gtk.RadioButton = build("concealed32")
-        self.concealed32.connect("toggled", self.on_select)
         self.other_model: Gtk.RadioButton = build("other_model")
         self.other_model.connect("toggled", partial(self.on_select, None))
         self.model: Gtk.Entry = build("model")
-        self._selected: Gtk.RadioButton = self.standard24
+        self._selected: Gtk.RadioButton = self.stick
 
     @property
     def selected(self) -> str:

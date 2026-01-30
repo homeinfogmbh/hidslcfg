@@ -80,6 +80,23 @@ Nur bei Wiederverwendung z.B. nach Reparatur</property>
             <property name="margin-top">10</property>
             <property name="margin-bottom">20</property>
             <child>
+              <object class="GtkRadioButton" id="stick">
+                <property name="label" translatable="yes">Stick</property>
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="halign">start</property>
+                <property name="hexpand">True</property>
+                <property name="draw-indicator">True</property>
+                <property name="group">standard24</property>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">0</property>
+                <property name="width">2</property>
+              </packing>
+            </child>
+            <child>
               <object class="GtkRadioButton" id="standard24">
                 <property name="label" translatable="yes">Touch24</property>
                 <property name="visible">True</property>
@@ -144,40 +161,6 @@ Nur bei Wiederverwendung z.B. nach Reparatur</property>
               <packing>
                 <property name="left-attach">0</property>
                 <property name="top-attach">3</property>
-                <property name="width">2</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkRadioButton" id="concealed24">
-                <property name="label" translatable="yes">ConcealedTouch24</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">False</property>
-                <property name="halign">start</property>
-                <property name="hexpand">True</property>
-                <property name="draw-indicator">True</property>
-                <property name="group">standard24</property>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">4</property>
-                <property name="width">2</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkRadioButton" id="concealed32">
-                <property name="label" translatable="yes">ConcealedTouch32</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">False</property>
-                <property name="halign">start</property>
-                <property name="hexpand">True</property>
-                <property name="draw-indicator">True</property>
-                <property name="group">standard24</property>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">5</property>
                 <property name="width">2</property>
               </packing>
             </child>
