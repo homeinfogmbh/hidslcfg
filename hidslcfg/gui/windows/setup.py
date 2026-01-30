@@ -67,6 +67,7 @@ class ModelOptions:
         """Create model options from the given builder."""
         self.stick: Gtk.RadioButton = build("stick")
         self.stick.connect("toggled", self.on_select)
+        self.stick.set_active(True)
         self.standard24: Gtk.RadioButton = build("standard24")
         self.standard24.connect("toggled", self.on_select)
         self.standard32: Gtk.RadioButton = build("standard32")
