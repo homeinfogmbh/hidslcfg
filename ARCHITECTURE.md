@@ -1,5 +1,5 @@
 # hidslcfg
-Stand: 2026-12-03, geprüft gegen Commit bceeac4
+Stand: 2026-12-03, geprüft gegen Commit df0ab22
 
 ## Zweck
 „HOMEINFO Digital Signage Linux configurator". Wird auf allen Arch-Linux-basierten
@@ -22,6 +22,7 @@ Console-Scripts: `hidslcfg` (CLI-Setup), `hidslreset`, `hidslcfg-gui` (GTK-App),
 - **ddb-os `chromium.service`** (User `digsig`): Beim Anlegen/Ändern eines Systems
   (`wireguard.setup.configure_`) und bei `hidslreset` wird der Dienst gestoppt und das Chromium-Profil
   `~digsig/.config/chromium` gelöscht (`system.remove_chromium_profile`).
+  `hidslcfg.service` hat `Conflicts=chromium.service`, da beide auf tty7 laufen.
 
 ### Bietet an
 - CLI- und GUI-Programme zum Einrichten/Zurücksetzen eines Signage-Systems und

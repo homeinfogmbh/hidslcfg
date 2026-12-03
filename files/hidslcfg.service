@@ -17,7 +17,8 @@ Wants=dbus.socket systemd-logind.service
 After=dbus.socket systemd-logind.service
 # Replace any (a)getty that may have spawned, since we log in
 # automatically.
-Conflicts=installation-instructions.service getty@tty7.service
+# chromium.service also runs on tty7 and would block the GUI.
+Conflicts=installation-instructions.service getty@tty7.service chromium.service
 After=getty@tty7.service
 
 [Service]
