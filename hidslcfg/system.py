@@ -43,6 +43,7 @@ HOSTNAME = Path("/etc/hostname")
 HOSTNAMECTL = Path("/usr/bin/hostnamectl")
 PING = Path("/usr/bin/ping")
 SYSTEMCTL = Path("/usr/bin/systemctl")
+SYSTEMCTL_UNIT_NOT_LOADED = 5  # exit code of "systemctl stop" for unknown units
 efi_booted = Path("/sys/firmware/efi").is_dir
 
 
@@ -123,7 +124,15 @@ def remove_chromium_profile() -> None:
         return
 
     LOGGER.debug("Stopping %s.", CHROMIUM_SERVICE)
-    systemctl("stop", CHROMIUM_SERVICE)
+
+    try:
+        systemctl("stop", CHROMIUM_SERVICE)
+    except CalledProcessError as cpe:
+        if cpe.returncode != SYSTEMCTL_UNIT_NOT_LOADED:
+            raise
+
+        LOGGER.debug("%s is not installed.", CHROMIUM_SERVICE)
+
     LOGGER.info("Removing Chromium profile %s.", profile)
     rmtree(profile)
 
