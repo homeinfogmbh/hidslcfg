@@ -19,7 +19,8 @@ After=dbus.socket systemd-logind.service
 # automatically.
 # chromium.service also runs on tty7 and would block the GUI.
 Conflicts=installation-instructions.service getty@tty7.service chromium.service
-After=getty@tty7.service
+# Wait until a conflicting chromium.service has released tty7.
+After=getty@tty7.service chromium.service
 
 [Service]
 Type=simple

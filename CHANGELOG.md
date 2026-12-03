@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-03 — Tobias Erlacher: hidslcfg.service startet erst nach dem Stopp von chromium.service (After=chromium.service)
 - 2026-12-03 — Tobias Erlacher: remove_chromium_profile überspringt das Stoppen, wenn chromium.service nicht installiert ist
 - 2026-12-03 — Tobias Erlacher: hidslcfg.service bekommt Conflicts=chromium.service (Chromium blockierte tty7 im Konfigurationsmodus)
 - 2026-12-03 — Tobias Erlacher: hidslreset löscht ebenfalls das Chromium-Profil
