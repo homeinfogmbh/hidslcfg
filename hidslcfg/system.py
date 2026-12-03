@@ -6,11 +6,18 @@ from logging import DEBUG
 from os import chown as _chown
 from pathlib import Path
 from pwd import getpwnam
+from shutil import rmtree
 from subprocess import DEVNULL, CalledProcessError, CompletedProcess, check_call, run
 from sys import exit
 from typing import Any
 
-from hidslcfg.common import DDB_OS_PKG_NAME, LOGGER
+from hidslcfg.common import (
+    CHROMIUM_PROFILE_SUBDIR,
+    CHROMIUM_SERVICE,
+    CHROMIUM_USER,
+    DDB_OS_PKG_NAME,
+    LOGGER,
+)
 from hidslcfg.exceptions import ProgramError
 
 
@@ -21,6 +28,7 @@ __all__ = [
     "systemctl",
     "ping",
     "reboot",
+    "remove_chromium_profile",
     "rmsubtree",
     "set_hostname",
     "get_system_id",
@@ -93,6 +101,31 @@ def rmsubtree(path: Path) -> None:
             inode.rmdir()
         else:
             inode.unlink()
+
+
+def remove_chromium_profile() -> None:
+    """Stops Chromium and deletes its profile directory.
+
+    A profile left over from a previous system configuration would keep
+    stale caches, service workers and local storage of the old system.
+    """
+
+    try:
+        home = Path(getpwnam(CHROMIUM_USER).pw_dir)
+    except KeyError:
+        LOGGER.debug("User %s does not exist. No Chromium profile.", CHROMIUM_USER)
+        return
+
+    profile = home / CHROMIUM_PROFILE_SUBDIR
+
+    if not profile.exists():
+        LOGGER.debug("No Chromium profile at %s.", profile)
+        return
+
+    LOGGER.debug("Stopping %s.", CHROMIUM_SERVICE)
+    systemctl("stop", CHROMIUM_SERVICE)
+    LOGGER.info("Removing Chromium profile %s.", profile)
+    rmtree(profile)
 
 
 def set_hostname(hostname: str) -> CompletedProcess:

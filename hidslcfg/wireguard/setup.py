@@ -11,6 +11,7 @@ from hidslcfg.configure import configure
 from hidslcfg.exceptions import ProgramError
 from hidslcfg.system import chown
 from hidslcfg.system import is_ddb_os_system
+from hidslcfg.system import remove_chromium_profile
 from hidslcfg.system import SystemdUnit
 
 from hidslcfg.wireguard.common import DEVNAME
@@ -198,6 +199,8 @@ def configure_(system: dict, private: str, mtu: int = MTU) -> None:
     """Configures the system for WireGuard."""
 
     configure(system["id"], SERVER)
+    LOGGER.debug("Removing Chromium profile of previous configuration.")
+    remove_chromium_profile()
     write_units(system["wireguard"], private, mtu=mtu)
     LOGGER.debug("Disabling OpenVPN.")
     load()

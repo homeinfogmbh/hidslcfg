@@ -12,7 +12,9 @@ from hidslcfg.exceptions import ProgramError
 
 __all__ = [
     "APPLICATION_SERVICE",
+    "CHROMIUM_PROFILE_SUBDIR",
     "CHROMIUM_SERVICE",
+    "CHROMIUM_USER",
     "DDB_OS_PKG_NAME",
     "DDBOSSTART",
     "DDBOSSTART_TEMPLATE",
@@ -31,6 +33,8 @@ __all__ = [
 
 APPLICATION_SERVICE = "application.service"
 CHROMIUM_SERVICE = "chromium.service"
+CHROMIUM_USER = "digsig"  # User= of chromium.service (ddb-os)
+CHROMIUM_PROFILE_SUBDIR = Path(".config/chromium")  # relative to its home
 DDB_OS_PKG_NAME = "ddb-os"
 DIGSIG_DATA_DIR = Path("/var/lib/digsig")
 HIDSL_DEBUG = getenv("HIDSL_DEBUG")

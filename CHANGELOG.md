@@ -1,3 +1,5 @@
 # Changelog
 
+- 2026-12-03 — Tobias Erlacher: hidslreset löscht ebenfalls das Chromium-Profil
+- 2026-12-03 — Tobias Erlacher: Chromium-Profil (~digsig/.config/chromium) wird beim Anlegen/Ändern eines Systems gelöscht
 - 2026-07-29 — Tobias Erlacher: CHANGELOG eingeführt (Claude-Onboarding)
